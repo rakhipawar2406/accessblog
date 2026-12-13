@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+  <rect width="600" height="360" fill="#E6F1F3"/>
+  <rect x="52" y="44" width="496" height="272" rx="16" fill="#FFFFFF" stroke="#0B5E6F" stroke-width="2.5"/>
+  <!-- Live region speech waves -->
+  <circle cx="136" cy="144" r="42" fill="#0B5E6F"/>
+  <path d="M122 134v20l18 12v-44l-18 12z" fill="#FFFFFF"/>
+  <path d="M150 132c8 6 8 18 0 24M162 124c12 10 12 30 0 40" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <!-- Announcement bubble -->
+  <rect x="208" y="84" width="304" height="120" rx="12" fill="#FAF9F6" stroke="#0B5E6F" stroke-width="2"/>
+  <text x="232" y="120" font-family="monospace" font-size="16" font-weight="bold" fill="#0B5E6F">aria-live="polite"</text>
+  <rect x="232" y="138" width="248" height="14" rx="4" fill="#181A1F"/>
+  <rect x="232" y="164" width="196" height="14" rx="4" fill="#4A505C" opacity="0.65"/>
+  <!-- Status pill -->
+  <rect x="86" y="236" width="426" height="48" rx="10" fill="#181A1F"/>
+  <text x="300" y="266" font-family="sans-serif" font-size="16" font-weight="bold" fill="#5FD0E6" text-anchor="middle">"Showing 3 articles matching ARIA"</text>
+</svg>

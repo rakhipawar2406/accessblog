@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AccessBlog is an accessibility-focused editorial blog and information portal covering semantic HTML5, WCAG 2.2 AA colour contrast, keyboard navigation, ARIA patterns, and inclusive UX.">
+  <meta name="color-scheme" content="light dark">
+  <title>AccessBlog — Journal of Web Accessibility &amp; Inclusive UX</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <!-- Skip link: first focusable element for keyboard and screen-reader users -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Global polite live region for theme changes, menu toggles, and modal announcements -->
+  <div id="global-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Site Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="AccessBlog home">
+        <img src="assets/favicon.svg" alt="" width="36" height="36" class="brand-mark" aria-hidden="true">
+        <span class="brand-text">
+          <span class="brand-name">AccessBlog</span>
+          <span class="brand-tagline">Inclusive Web Editorial</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-pressed="false"
+          aria-label="Switch to dark theme">
+          <span class="theme-icon" aria-hidden="true">&#9790;</span>
+          <span class="theme-label">Dark theme</span>
+        </button>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open navigation menu">
+          <span class="menu-icon" aria-hidden="true">&#9776;</span>
+          <span class="menu-label">Menu</span>
+        </button>
+      </div>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#top" class="nav-link" aria-current="page">Home</a></li>
+          <li><a href="#featured" class="nav-link">Featured</a></li>
+          <li><a href="#articles" class="nav-link">Articles</a></li>
+          <li><a href="#categories" class="nav-link">Categories</a></li>
+          <li><a href="#testing-guide" class="nav-link">Testing Guide</a></li>
+          <li><a href="#newsletter" class="nav-link">Newsletter</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <noscript>
+    <div class="noscript-banner" role="note">
+      <div class="container">
+        <p><strong>JavaScript is currently disabled.</strong> All articles, navigation links, and accessibility resources remain readable below. Enable JavaScript for live article search, category filtering, theme switching, and inline form feedback.</p>
+      </div>
+    </div>
+  </noscript>
+
+  <!-- Main Content Landmark -->
+  <main id="main-content" tabindex="-1">
+    <!-- Hero Section -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow-badge">
+            <span aria-hidden="true">&#10003;</span>
+            <span>WCAG 2.2 AA &amp; Inclusive Design Editorial</span>
+          </p>
+          <h1 id="hero-heading">Designing the Web for Every Human</h1>
+          <p class="hero-lead">
+            AccessBlog publishes practical, engineering-tested guides on semantic HTML5, keyboard-first interaction, resilient colour contrast, and real-world assistive technology workflows.
+          </p>
+          <div class="hero-actions">
+            <a href="#articles" class="btn btn-primary">Explore All Articles</a>
+            <a href="#testing-guide" class="btn btn-secondary">Accessibility Testing Guide</a>
+          </div>
+          <ul class="hero-pillars" aria-label="Core editorial standards">
+            <li><strong>Semantic HTML5:</strong> Native landmarks &amp; headings</li>
+            <li><strong>Keyboard First:</strong> Visible focus &amp; zero traps</li>
+            <li><strong>4.5:1+ Contrast:</strong> Verified light &amp; dark palettes</li>
+            <li><strong>Graceful Fallbacks:</strong> Works across older browsers</li>
+          </ul>
+        </div>
+
+        <figure class="hero-figure">
+          <img
+            src="assets/hero-inclusive-design.svg"
+            alt="Editorial diagram showing a browser interface with a visible Tab focus ring, a 7.4:1 WCAG 2.2 contrast badge, and three inclusive user pillars."
+            width="640"
+            height="460"
+            class="hero-image">
+          <figcaption class="hero-caption">
+            Practical accessibility starts with structural HTML, high-contrast typography, and predictable keyboard focus.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Featured Articles Section -->
+    <section id="featured" class="section featured-section" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Editor's Selection</p>
+            <h2 id="featured-heading">Featured Articles</h2>
+          </div>
+          <p class="section-summary">Deep-dive guides curated to help frontend teams ship accessible interfaces by default.</p>
+        </div>
+
+        <div class="featured-layout">
+          <!-- Lead Featured Story -->
+          <article class="featured-lead card">
+            <div class="featured-lead-media">
+              <img
+                src="assets/article-semantics.svg"
+                alt="Diagram illustrating semantic HTML5 landmarks including header, nav, main, article, aside, and footer."
+                width="600"
+                height="360">
+            </div>
+            <div class="featured-lead-body">
+              <div class="article-meta">
+                <span class="category-badge">
+                  <span aria-hidden="true">&#9635;</span> Semantic HTML
+                </span>
+                <time datetime="2026-12-08">8 Dec 2026</time>
+                <span class="meta-separator" aria-hidden="true">&middot;</span>
+                <span>6 min read</span>
+              </div>
+              <h3>Semantic Landmarks: The Backbone of Screen Reader Navigation</h3>
+              <p>
+                Learn how replacing generic container soup with native <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;aside&gt;</code>, and <code>&lt;footer&gt;</code> elements lets assistive technology users jump straight to the content they need.
+              </p>
+              <button
+                type="button"
+                class="btn btn-primary read-article-btn"
+                data-article-id="semantic-landmarks"
+                aria-label="Read full article: Semantic Landmarks: The Backbone of Screen Reader Navigation">
+                Read full article <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Secondary Featured Stories -->
+          <div class="featured-secondary-stack">
+            <article class="featured-secondary card">
+              <div class="article-meta">
+                <span class="category-badge">
+                  <span aria-hidden="true">&#9000;</span> Keyboard &amp; Focus
+                </span>
+                <time datetime="2026-12-04">4 Dec 2026</time>
+                <span class="meta-separator" aria-hidden="true">&middot;</span>
+                <span>5 min read</span>
+              </div>
+              <h3>Keyboard-Only Navigation: Designing Without a Mouse</h3>
+              <p>
+                Why logical DOM order, clear <code>:focus-visible</code> rings, and reliable Escape key handling make interfaces faster for everyone.
+              </p>
+              <button
+                type="button"
+                class="btn-link read-article-btn"
+                data-article-id="keyboard-navigation"
+                aria-label="Read full article: Keyboard-Only Navigation: Designing Without a Mouse">
+                Read full article <span aria-hidden="true">&rarr;</span>
+              </button>
+            </article>
+
+            <article class="featured-secondary card">
+              <div class="article-meta">
+                <span class="category-badge">
+                  <span aria-hidden="true">&#9680;</span> Colour &amp; Contrast
+                </span>
+                <time datetime="2026-11-29">29 Nov 2026</time>
+                <span class="meta-separator" aria-hidden="true">&middot;</span>
+                <span>7 min read</span>
+              </div>
+              <h3>WCAG 2.2 Colour Contrast: Beyond Black and White</h3>
+              <p>
+                How to build warm, expressive light and dark editorial themes that exceed 4.5:1 text contrast and never rely on colour alone.
+              </p>
+              <button
+                type="button"
+                class="btn-link read-article-btn"
+                data-article-id="colour-contrast"
+                aria-label="Read full article: WCAG 2.2 Colour Contrast: Beyond Black and White">
+                Read full article <span aria-hidden="true">&rarr;</span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Category Filtering & All Blog Articles -->
+    <section id="articles" class="section articles-section" aria-labelledby="articles-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Editorial Archive</p>
+            <h2 id="articles-heading">Browse Accessibility Articles</h2>
+          </div>
+          <p class="section-summary">Search by keyword or filter by accessibility discipline. Updates are announced to screen readers.</p>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="filter-toolbar card">
+          <form id="search-form" class="search-form" role="search" aria-label="Search AccessBlog articles">
+            <div class="search-field-group">
+              <label for="article-search" class="field-label">Search articles by topic, WCAG guideline, or keyword</label>
+              <div class="search-input-row">
+                <input
+                  type="search"
+                  id="article-search"
+                  name="q"
+                  class="text-input"
+                  placeholder="e.g., aria-live, contrast, keyboard, forms..."
+                  autocomplete="off"
+                  aria-describedby="search-help">
+                <button type="submit" class="btn btn-primary">Search</button>
+                <button type="button" id="clear-search" class="btn btn-secondary" hidden>Clear</button>
+              </div>
+              <p id="search-help" class="field-hint">Results filter automatically as you type or when you submit.</p>
+            </div>
+          </form>
+
+          <div class="category-filter-bar" role="group" aria-labelledby="filter-group-label">
+            <p id="filter-group-label" class="field-label">Filter by category</p>
+            <div class="filter-buttons">
+              <button type="button" class="filter-btn" data-category="all" aria-pressed="true">
+                <span class="filter-check" aria-hidden="true">&#10003;</span>
+                <span>All Articles</span>
+                <span class="filter-count" data-count-for="all">(6)</span>
+              </button>
+              <button type="button" class="filter-btn" data-category="Semantic HTML" aria-pressed="false">
+                <span class="filter-check" aria-hidden="true">&#10003;</span>
+                <span>Semantic HTML</span>
+                <span class="filter-count" data-count-for="Semantic HTML">(1)</span>
+              </button>
+              <button type="button" class="filter-btn" data-category="Keyboard &amp; Focus" aria-pressed="false">
+                <span class="filter-check" aria-hidden="true">&#10003;</span>
+                <span>Keyboard &amp; Focus</span>
+                <span class="filter-count" data-count-for="Keyboard &amp; Focus">(2)</span>
+              </button>
+              <button type="button" class="filter-btn" data-category="Colour &amp; Contrast" aria-pressed="false">
+                <span class="filter-check" aria-hidden="true">&#10003;</span>
+                <span>Colour &amp; Contrast</span>
+                <span class="filter-count" data-count-for="Colour &amp; Contrast">(1)</span>
+              </button>
+              <button type="button" class="filter-btn" data-category="ARIA &amp; Screen Readers" aria-pressed="false">
+                <span class="filter-check" aria-hidden="true">&#10003;</span>
+                <span>ARIA &amp; Screen Readers</span>
+                <span class="filter-count" data-count-for="ARIA &amp; Screen Readers">(1)</span>
+              </button>
+              <button type="button" class="filter-btn" data-category="Accessible Forms" aria-pressed="false">
+                <span class="filter-check" aria-hidden="true">&#10003;</span>
+                <span>Accessible Forms</span>
+                <span class="filter-count" data-count-for="Accessible Forms">(1)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Accessible Live Status for Search & Filter -->
+          <p id="results-status" class="results-status" role="status" aria-live="polite" aria-atomic="true">
+            Showing all 6 articles.
+          </p>
+        </div>
+
+        <!-- Articles Grid -->
+        <div id="articles-grid" class="articles-grid">
+          <!-- Article 1 -->
+          <article
+            class="article-card card"
+            data-article-id="semantic-landmarks"
+            data-category="Semantic HTML"
+            data-keywords="semantic html5 landmarks header nav main aside footer screen reader heading hierarchy">
+            <img
+              src="assets/article-semantics.svg"
+              alt="Diagram illustrating semantic HTML5 landmarks including header, nav, main, article, aside, and footer."
+              width="600"
+              height="360"
+              class="card-image">
+            <div class="card-content">
+              <div class="article-meta">
+                <span class="category-badge">
+                  <span aria-hidden="true">&#9635;</span> Semantic HTML
+                </span>
+                <time datetime="2026-12-08">8 Dec 2026</time>
+                <span class="meta-separator" aria-hidden="true">&middot;</span>
+                <span>6 min read</span>
+              </div>
+              <h3>Semantic Landmarks: The Backbone of Screen Reader Navigation</h3>
+              <p>
+                Replace nested generic divs with meaningful HTML5 landmarks and strict heading order so screen reader users can skim pages effortlessly.
+              </p>
+              <button
+                type="button"
+                class="btn-link read-article-btn"
+                data-article-id="semantic-landmarks"
+                aria-label="Read full article: Semantic Landmarks: The Backbone of Screen Reader Navigation">
+                Read more <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Article 2 -->
+          <article
+            class="article-card card"
+            data-article-id="keyboard-navigation"
+            data-category="Keyboard &amp; Focus"
+            data-keywords="keyboard navigation tab shift enter space escape focus ring skip link zero traps wcag">
+            <img
+              src="assets/article-keyboard.svg"
+              alt="Illustration of Tab, Enter, Esc, and Space keyboard keys with a dashed focus indicator."
+              width="600"
+              height="360"
+              class="card-image">
+            <div class="card-content">
+              <div class="article-meta">
+                <span class="category-badge">
+                  <span aria-hidden="true">&#9000;</span> Keyboard &amp; Focus
+                </span>
+                <time datetime="2026-12-04">4 Dec 2026</time>
+                <span class="meta-separator" aria-hidden="true">&middot;</span>
+                <span>5 min read</span>
+              </div>
+              <h3>Keyboard-Only Navigation: Designing Without a Mouse</h3>
+              <p>
+                Master Tab order, native button activation with Enter and Space, Escape dismissal, and high-visibility focus indicators across all states.
+              </p>
+              <button
+                type="button"
+                class="btn-link read-article-btn"
+                data-article-id="keyboard-navigation"
+                aria-label="Read full article: Keyboard-Only Navigation: Designing Without a Mouse">
+                Read more <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Article 3 -->
+          <article
+            class="article-card card"
+            data-article-id="colour-contrast"
+            data-category="Colour &amp; Contrast"
+            data-keywords="colour color contrast wcag 2.2 aa 4.5:1 3:1 light dark theme palette readability">
+            <img
+              src="assets/article-contrast.svg"
+              alt="Side-by-side comparison of light and dark colour palettes passing WCAG 2.2 AA and AAA contrast ratios."
+              width="600"
+              height="360"
+              class="card-image">
+            <div class="card-content">
+              <div class="article-meta">
+                <span class="category-badge">
+                  <span aria-hidden="true">&#9680;</span> Colour &amp; Contrast
+                </span>
+                <time datetime="2026-11-29">29 Nov 2026</time>
+                <span class="meta-separator" aria-hidden="true">&middot;</span>
+                <span>7 min read</span>
+              </div>
+              <h3>WCAG 2.2 Colour Contrast: Beyond Black and White</h3>
+              <p>
+                Build balanced light and dark colour tokens that surpass 4.5:1 text contrast while pairing icons and text so colour is never the sole cue.
+              </p>
+              <button
+                type="button"
+                class="btn-link read-article-btn"
+                data-article-id="colour-contrast"
+                aria-label="Read full article: WCAG 2.2 Colour Contrast: Beyond Black and White">
+                Read more <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Article 4 -->
+          <article
+            class="article-card card"
+            data-article-id="aria-live-regions"
+            data-category="ARIA &amp; Screen Readers"
+            data-keywords="aria live polite assertive aria-expanded aria-current aria-pressed screen reader dynamic updates">
+            <img
+              src="assets/article-screenreaders.svg"
+              alt="Illustration of a screen reader audio icon broadcasting an aria-live polite search status announcement."
+              width="600"
+              height="360"
+              class="card-image">
+            <div class="card-content">
+              <div class="article-meta">
+                <span class="category-badge">
+                  <span aria-hidden="true">&#9737;</span> ARIA &amp; Screen Readers
+                </span>
+                <time datetime="2026-11-22">22 Nov 2026</time>
+                <span class="meta-separator" aria-hidden="true">&middot;</span>
+                <span>6 min read</span>
+              </div>
+              <h3>ARIA Live Regions &amp; Dynamic Announcements Done Right</h3>
+              <p>
+                Know when to use native HTML first and when <code>aria-live</code>, <code>aria-expanded</code>, and <code>aria-current</code> bridge dynamic UI updates.
+              </p>
+              <button
+                type="button"
+                class="btn-link read-article-btn"
+                data-article-id="aria-live-regions"
+                aria-label="Read full article: ARIA Live Regions and Dynamic Announcements Done Right">
+                Read more <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Article 5 -->
+          <article
+            class="article-card card"
+            data-article-id="accessible-forms"
+            data-category="Accessible Forms"
+            data-keywords="forms validation labels aria-describedby aria-invalid error messages focus management">
+            <img
+              src="assets/article-forms.svg"
+              alt="Illustration of an accessible form showing visible labels, an error icon with helper text, and a valid checkmark state."
+              width="600"
+              height="360"
+              class="card-image">
+            <div class="card-content">
+              <div class="article-meta">
+                <span class="category-badge">
+                  <span aria-hidden="true">&#9998;</span> Accessible Forms
+                </span>
+                <time datetime="2026-11-15">15 Nov 2026</time>
+                <span class="meta-separator" aria-hidden="true">&middot;</span>
+                <span>5 min read</span>
+              </div>
+              <h3>Accessible Forms: Labels, Errors, and Validation Feedback</h3>
+              <p>
+                Connect visible labels, clear formatting hints, <code>aria-invalid</code>, and <code>aria-describedby</code> error summaries so users recover smoothly.
+              </p>
+              <button
+                type="button"
+                class="btn-link read-article-btn"
+                data-article-id="accessible-forms"
+                aria-label="Read full article: Accessible Forms: Labels, Errors, and Validation Feedback">
+                Read more <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Article 6 -->
+          <article
+            class="article-card card"
+            data-article-id="reduced-motion-zoom"
+            data-category="Keyboard &amp; Focus"
+            data-keywords="prefers-reduced-motion zoom 200% reflow responsive older browsers fallback progressive enhancement">
+            <img
+              src="assets/article-motion.svg"
+              alt="Illustration showing prefers-reduced-motion CSS rule and a 2.0x fluid zoom layout."
+              width="600"
+              height="360"
+              class="card-image">
+            <div class="card-content">
+              <div class="article-meta">
+                <span class="category-badge">
+                  <span aria-hidden="true">&#9000;</span> Keyboard &amp; Focus
+                </span>
+                <time datetime="2026-11-09">9 Nov 2026</time>
+                <span class="meta-separator" aria-hidden="true">&middot;</span>
+                <span>6 min read</span>
+              </div>
+              <h3>Respecting Reduced Motion, 200% Zoom, and Older Browsers</h3>
+              <p>
+                Design fluid layouts that reflow cleanly at 200% browser zoom, honour <code>prefers-reduced-motion</code>, and fall back gracefully in legacy engines.
+              </p>
+              <button
+                type="button"
+                class="btn-link read-article-btn"
+                data-article-id="reduced-motion-zoom"
+                aria-label="Read full article: Respecting Reduced Motion, 200% Zoom, and Older Browsers">
+                Read more <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="no-results" class="empty-state card" hidden>
+          <h3>No matching articles found</h3>
+          <p>Try a broader keyword such as <em>ARIA</em>, <em>contrast</em>, or <em>keyboard</em>, or reset the active category filter.</p>
+          <button type="button" id="reset-filters-btn" class="btn btn-primary">Reset search and category filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories & Complementary Testing Guide Band -->
+    <section class="section directory-band" aria-label="Categories and accessibility testing guide">
+      <div class="container directory-grid">
+        <!-- Categories Section -->
+        <section id="categories" class="categories-section" aria-labelledby="categories-heading">
+          <div class="section-header compact">
+            <p class="section-kicker">Topics</p>
+            <h2 id="categories-heading">Explore by Category</h2>
+            <p class="section-summary">Select a topic to jump directly to filtered articles above.</p>
+          </div>
+
+          <div class="category-cards">
+            <article class="category-card card">
+              <h3>Semantic HTML</h3>
+              <p>Landmarks, document outline, native controls, and meaningful media descriptions.</p>
+              <button type="button" class="btn-link category-jump-btn" data-category="Semantic HTML">
+                View Semantic HTML (1) <span aria-hidden="true">&rarr;</span>
+              </button>
+            </article>
+
+            <article class="category-card card">
+              <h3>Keyboard &amp; Focus</h3>
+              <p>Tab flow, focus visibility, modal escape patterns, zoom reflow, and reduced motion.</p>
+              <button type="button" class="btn-link category-jump-btn" data-category="Keyboard &amp; Focus">
+                View Keyboard &amp; Focus (2) <span aria-hidden="true">&rarr;</span>
+              </button>
+            </article>
+
+            <article class="category-card card">
+              <h3>Colour &amp; Contrast</h3>
+              <p>WCAG 2.2 AA/AAA palettes, light/dark themes, and non-colour status indicators.</p>
+              <button type="button" class="btn-link category-jump-btn" data-category="Colour &amp; Contrast">
+                View Colour &amp; Contrast (1) <span aria-hidden="true">&rarr;</span>
+              </button>
+            </article>
+
+            <article class="category-card card">
+              <h3>ARIA &amp; Screen Readers</h3>
+              <p>Live regions, toggle states, active navigation cues, and avoiding redundant ARIA.</p>
+              <button type="button" class="btn-link category-jump-btn" data-category="ARIA &amp; Screen Readers">
+                View ARIA &amp; Screen Readers (1) <span aria-hidden="true">&rarr;</span>
+              </button>
+            </article>
+
+            <article class="category-card card">
+              <h3>Accessible Forms</h3>
+              <p>Explicit labels, inline error association, focus recovery, and status alerts.</p>
+              <button type="button" class="btn-link category-jump-btn" data-category="Accessible Forms">
+                View Accessible Forms (1) <span aria-hidden="true">&rarr;</span>
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <!-- Complementary Aside: Testing Guide -->
+        <aside id="testing-guide" class="testing-aside card" aria-labelledby="testing-heading">
+          <p class="section-kicker">QA &amp; Verification</p>
+          <h2 id="testing-heading">Accessibility Testing Readiness</h2>
+          <p>
+            AccessBlog is structured for straightforward auditing across automated tools and manual assistive-technology checks.
+          </p>
+
+          <dl class="spec-list">
+            <div class="spec-item">
+              <dt>Normal Text Contrast</dt>
+              <dd>&ge; 4.5:1 (WCAG 2.2 AA)</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Large Text &amp; UI Controls</dt>
+              <dd>&ge; 3.0:1 Borders &amp; Focus Rings</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Keyboard Shortcuts</dt>
+              <dd>Tab, Shift+Tab, Enter, Space, Esc</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Zoom &amp; Viewport Reflow</dt>
+              <dd>Tested up to 200% &amp; 375px width</dd>
+            </div>
+            <div class="spec-item">
+              <dt>External Audit Tools</dt>
+              <dd>Google Lighthouse &amp; WAVE Ready</dd>
+            </div>
+          </dl>
+
+          <div class="aside-note">
+            <h3>Try a Keyboard Walkthrough</h3>
+            <p>
+              Press <kbd>Tab</kbd> from the top of the page to reveal the <em>Skip to main content</em> link, cycle through category filters with <kbd>Enter</kbd> or <kbd>Space</kbd>, open an article modal, and dismiss it with <kbd>Esc</kbd>.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Newsletter Subscription Form Section -->
+    <section id="newsletter" class="section newsletter-section" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <div class="newsletter-shell card">
+          <div class="newsletter-copy">
+            <p class="section-kicker">Stay Informed</p>
+            <h2 id="newsletter-heading">Subscribe to the AccessBlog Digest</h2>
+            <p id="newsletter-intro">
+              Receive one concise, ad-free accessibility engineering breakdown every two weeks. Every form field below uses explicit labels, clear validation hints, and accessible status announcements.
+            </p>
+            <ul class="newsletter-benefits">
+              <li>WCAG 2.2 practical checklists</li>
+              <li>Copy-ready semantic HTML &amp; CSS patterns</li>
+              <li>Screen-reader &amp; browser fallback notes</li>
+            </ul>
+          </div>
+
+          <form id="newsletter-form" class="newsletter-form" novalidate aria-describedby="newsletter-intro">
+            <div class="form-field">
+              <label for="subscriber-name" class="field-label">
+                Full name <span class="required-marker">(required)</span>
+              </label>
+              <input
+                type="text"
+                id="subscriber-name"
+                name="name"
+                class="text-input"
+                required
+                autocomplete="name"
+                aria-required="true"
+                aria-describedby="name-hint name-error">
+              <p id="name-hint" class="field-hint">Enter at least 2 characters.</p>
+              <p id="name-error" class="field-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label for="subscriber-email" class="field-label">
+                Email address <span class="required-marker">(required)</span>
+              </label>
+              <input
+                type="email"
+                id="subscriber-email"
+                name="email"
+                class="text-input"
+                required
+                autocomplete="email"
+                aria-required="true"
+                aria-describedby="email-hint email-error">
+              <p id="email-hint" class="field-hint">Example: alex.rivera@example.com</p>
+              <p id="email-error" class="field-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label for="subscriber-topic" class="field-label">Primary accessibility interest</label>
+              <select id="subscriber-topic" name="topic" class="select-input">
+                <option value="All Accessibility Topics">All Accessibility Topics</option>
+                <option value="Semantic HTML & Landmarks">Semantic HTML &amp; Landmarks</option>
+                <option value="Keyboard & Focus Management">Keyboard &amp; Focus Management</option>
+                <option value="Colour Contrast & Visual Design">Colour Contrast &amp; Visual Design</option>
+                <option value="ARIA & Screen Readers">ARIA &amp; Screen Readers</option>
+              </select>
+            </div>
+
+            <div class="form-field checkbox-field">
+              <div class="checkbox-row">
+                <input
+                  type="checkbox"
+                  id="subscriber-consent"
+                  name="consent"
+                  class="checkbox-input"
+                  required
+                  aria-required="true"
+                  aria-describedby="consent-error">
+                <label for="subscriber-consent" class="checkbox-label">
+                  I agree to receive bi-weekly accessibility articles from AccessBlog. <span class="required-marker">(required)</span>
+                </label>
+              </div>
+              <p id="consent-error" class="field-error" role="alert" hidden></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit">Subscribe to Digest</button>
+
+            <!-- Accessible live status for form validation summary or confirmation -->
+            <div id="newsletter-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer Landmark -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand-link footer-brand-link" aria-label="AccessBlog back to top">
+          <img src="assets/favicon.svg" alt="" width="32" height="32" class="brand-mark" aria-hidden="true">
+          <span class="brand-name">AccessBlog</span>
+        </a>
+        <p>
+          An educational publication dedicated to accessible, standards-compliant frontend engineering and inclusive user experience.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h2>Explore</h2>
+        <ul class="footer-links">
+          <li><a href="#featured">Featured Articles</a></li>
+          <li><a href="#articles">Search &amp; Archive</a></li>
+          <li><a href="#categories">Topics &amp; Categories</a></li>
+          <li><a href="#testing-guide">Testing Readiness</a></li>
+          <li><a href="#newsletter">Newsletter Digest</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h2>Standards &amp; Tools</h2>
+        <ul class="footer-links">
+          <li><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">W3C WCAG 2.2 Specification</a></li>
+          <li><a href="https://www.w3.org/WAI/ARIA/apg/" target="_blank" rel="noopener noreferrer">WAI-ARIA Authoring Practices</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility" target="_blank" rel="noopener noreferrer">MDN Accessibility Guide</a></li>
+          <li><a href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer">WAVE Evaluation Tool</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h2>Contact &amp; Feedback</h2>
+        <address class="footer-address">
+          <p>Editorial Desk: <a href="mailto:editorial@accessblog.org">editorial@accessblog.org</a></p>
+          <p>Accessibility Issues: <a href="mailto:a11y-support@accessblog.org">a11y-support@accessblog.org</a></p>
+          <p>Office Hours: Mon&ndash;Fri, 09:00&ndash;17:00 UTC</p>
+        </address>
+        <a href="#top" class="back-to-top">Back to top <span aria-hidden="true">&uarr;</span></a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 AccessBlog. Built with semantic HTML5, CSS3 fallbacks, and vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Accessible Article Reader Modal Dialog -->
+  <div
+    id="article-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-describedby="modal-meta"
+    hidden>
+    <div class="modal-dialog" tabindex="-1">
+      <div class="modal-header">
+        <p id="modal-category" class="category-badge"></p>
+        <button
+          type="button"
+          id="modal-close"
+          class="btn btn-secondary modal-close-btn"
+          aria-label="Close article reader">
+          Close <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p id="modal-meta" class="modal-meta"></p>
+      <img id="modal-image" src="assets/article-semantics.svg" alt="" width="600" height="360" class="modal-image">
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="modal-close-bottom" class="btn btn-primary">Done reading &mdash; Return to articles</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

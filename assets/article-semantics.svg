@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360">
+  <rect width="600" height="360" fill="#E6F1F3"/>
+  <rect x="48" y="36" width="504" height="288" rx="16" fill="#FFFFFF" stroke="#0B5E6F" stroke-width="2.5"/>
+  <!-- header landmark -->
+  <rect x="72" y="58" width="456" height="44" rx="8" fill="#0B5E6F"/>
+  <text x="92" y="85" font-family="monospace" font-size="16" font-weight="bold" fill="#FFFFFF">&lt;header&gt; &amp; &lt;nav&gt;</text>
+  <!-- main + aside landmarks -->
+  <rect x="72" y="116" width="296" height="132" rx="8" fill="#FAF9F6" stroke="#0B5E6F" stroke-width="2"/>
+  <text x="92" y="146" font-family="monospace" font-size="16" font-weight="bold" fill="#0B5E6F">&lt;main&gt;</text>
+  <rect x="92" y="164" width="256" height="28" rx="6" fill="#FFFFFF" stroke="#9E3B18" stroke-width="1.8"/>
+  <text x="106" y="183" font-family="monospace" font-size="14" fill="#9E3B18">&lt;article&gt; &lt;h1&gt;–&lt;h3&gt;</text>
+  <rect x="92" y="202" width="256" height="28" rx="6" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.8"/>
+  <text x="106" y="221" font-family="monospace" font-size="14" fill="#181A1F">&lt;section&gt; Content</text>
+  <rect x="384" y="116" width="144" height="132" rx="8" fill="#FDF3EE" stroke="#9E3B18" stroke-width="2"/>
+  <text x="404" y="146" font-family="monospace" font-size="16" font-weight="bold" fill="#9E3B18">&lt;aside&gt;</text>
+  <rect x="404" y="164" width="104" height="14" rx="4" fill="#9E3B18" opacity="0.35"/>
+  <rect x="404" y="188" width="84" height="14" rx="4" fill="#9E3B18" opacity="0.25"/>
+  <rect x="404" y="212" width="96" height="14" rx="4" fill="#9E3B18" opacity="0.25"/>
+  <!-- footer landmark -->
+  <rect x="72" y="262" width="456" height="40" rx="8" fill="#181A1F"/>
+  <text x="92" y="287" font-family="monospace" font-size="16" font-weight="bold" fill="#FAF9F6">&lt;footer&gt;</text>
+</svg>
